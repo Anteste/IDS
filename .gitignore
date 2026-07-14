@@ -11,3 +11,6 @@ logs/*.log
 *.o
 *.out
 *.dSYM/
+
+# Local presentation notes
+PRESENTATION_DE.md
