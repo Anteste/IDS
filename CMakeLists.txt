@@ -15,12 +15,11 @@ add_library(ids_core
     src/AlertManager.cpp
     src/Cli.cpp
     src/DetectionEngine.cpp
+    src/DetectionRules.cpp
     src/FileLogger.cpp
     src/IdsConfig.cpp
     src/NetworkEvent.cpp
-    src/PortScanRule.cpp
     src/SecurityAnalyzer.cpp
-    src/SshBruteForceRule.cpp
 )
 
 target_include_directories(ids_core PUBLIC include)

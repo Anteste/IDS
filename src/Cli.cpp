@@ -51,41 +51,6 @@ CliOptions parseArgs(int argc, char** argv)
                 throw std::runtime_error("--count must be greater than zero");
             }
         }
-        else if (arg == "--show-alerts")
-        {
-            options.showAlerts = true;
-        }
-        else if (arg == "--type")
-        {
-            auto type = alertTypeFromString(requireValue(i, argc, argv, "--type"));
-            if (!type)
-            {
-                throw std::runtime_error("Invalid alert type");
-            }
-            options.alertTypeFilter = *type;
-        }
-        else if (arg == "--severity")
-        {
-            auto severity = severityFromString(requireValue(i, argc, argv, "--severity"));
-            if (!severity)
-            {
-                throw std::runtime_error("Invalid severity");
-            }
-            options.severityFilter = *severity;
-        }
-        else if (arg == "--source")
-        {
-            options.sourceFilter = requireValue(i, argc, argv, "--source");
-        }
-        else if (arg == "--tail-alerts")
-        {
-            options.tailAlerts = std::stoi(requireValue(i, argc, argv, "--tail-alerts"));
-            if (options.tailAlerts <= 0)
-            {
-                throw std::runtime_error("--tail-alerts must be greater than zero");
-            }
-            options.showAlerts = true;
-        }
         else if (arg == "--config")
         {
             options.configPath = requireValue(i, argc, argv, "--config");
@@ -101,33 +66,4 @@ CliOptions parseArgs(int argc, char** argv)
     }
 
     return options;
-}
-
-std::vector<Alert> applyAlertFilters(const std::vector<Alert>& alerts, const CliOptions& options)
-{
-    std::vector<Alert> filtered;
-
-    for (const auto& alert : alerts)
-    {
-        if (options.alertTypeFilter && alert.type != *options.alertTypeFilter)
-        {
-            continue;
-        }
-        if (options.severityFilter && alert.severity != *options.severityFilter)
-        {
-            continue;
-        }
-        if (!options.sourceFilter.empty() && alert.sourceIp != options.sourceFilter)
-        {
-            continue;
-        }
-        filtered.push_back(alert);
-    }
-
-    if (options.tailAlerts > 0 && static_cast<int>(filtered.size()) > options.tailAlerts)
-    {
-        filtered.erase(filtered.begin(), filtered.end() - options.tailAlerts);
-    }
-
-    return filtered;
 }

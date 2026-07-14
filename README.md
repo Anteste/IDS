@@ -99,9 +99,8 @@ NetSentinel
 │   └── NetworkEvent represents normalized network activity
 ├── Detection Engine
 │   └── Runs detection rules over event streams
-├── Rules
-│   ├── PortScanRule
-│   └── SshBruteForceRule
+├── Detection Rules
+│   └── Contains port scan and SSH brute force detection
 ├── Alert Manager
 │   └── Stores and formats security alerts
 ├── Security Analyzer
@@ -155,8 +154,7 @@ What to explain during the demo:
 - NetSentinel starts with a terminal banner.
 - `EventSimulator` creates normal traffic and suspicious patterns.
 - `DetectionEngine` sends each event through detection rules.
-- `PortScanRule` detects one source contacting many ports.
-- `SshBruteForceRule` detects repeated SSH connections.
+- `DetectionRules` detects port scans and repeated SSH connections.
 - `AlertManager` prints colored alerts.
 - `SecurityAnalyzer` ranks suspicious source IPs and explains why.
 - `FileLogger` writes events and alerts into local log files.

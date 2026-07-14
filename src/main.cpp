@@ -1,13 +1,12 @@
 #include "AlertManager.h"
 #include "Cli.h"
 #include "DetectionEngine.h"
+#include "DetectionRules.h"
 #include "EventSimulator.h"
 #include "FileLogger.h"
 #include "IdsConfig.h"
 #include "LiveCapture.h"
-#include "PortScanRule.h"
 #include "SecurityAnalyzer.h"
-#include "SshBruteForceRule.h"
 
 #include <iostream>
 #include <memory>
@@ -35,21 +34,6 @@ void printBanner(bool useColor)
     else
     {
         std::cout << banner << std::endl;
-    }
-}
-
-void printStoredAlerts(const FileLogger& logger, const CliOptions& options, bool useColor)
-{
-    const auto alerts = applyAlertFilters(logger.loadAlerts(), options);
-    if (alerts.empty())
-    {
-        std::cout << "[INFO] No stored alerts matched the selected filters" << std::endl;
-        return;
-    }
-
-    for (const auto& alert : alerts)
-    {
-        std::cout << alert.toTerminalString(useColor) << std::endl;
     }
 }
 
@@ -93,12 +77,6 @@ int main(int argc, char** argv)
         const bool useColor = config.ansiColorEnabled;
         AlertManager alertManager(useColor);
         FileLogger logger(config.eventLogPath, config.alertLogPath);
-
-        if (options.showAlerts)
-        {
-            printStoredAlerts(logger, options, useColor);
-            return 0;
-        }
 
         printBanner(useColor);
         std::cout << (useColor ? "\033[1;36m[INFO]\033[0m " : "[INFO] ") << "NetSentinel started" << std::endl;

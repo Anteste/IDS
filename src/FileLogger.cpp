@@ -32,28 +32,6 @@ void FileLogger::logAlert(const Alert& alert) const
     file << alert.toLogLine() << "\n";
 }
 
-std::vector<Alert> FileLogger::loadAlerts() const
-{
-    std::vector<Alert> alerts;
-    std::ifstream file(alertLogPath);
-    if (!file.is_open())
-    {
-        return alerts;
-    }
-
-    std::string line;
-    while (std::getline(file, line))
-    {
-        auto alert = alertFromLogLine(line);
-        if (alert)
-        {
-            alerts.push_back(*alert);
-        }
-    }
-
-    return alerts;
-}
-
 const std::string& FileLogger::getEventLogPath() const
 {
     return eventLogPath;

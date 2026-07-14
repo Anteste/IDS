@@ -14,7 +14,6 @@ public:
 
     void logEvent(const NetworkEvent& event) const;
     void logAlert(const Alert& alert) const;
-    std::vector<Alert> loadAlerts() const;
 
     const std::string& getEventLogPath() const;
     const std::string& getAlertLogPath() const;

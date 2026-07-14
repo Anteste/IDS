@@ -1,8 +1,7 @@
 #include "DetectionEngine.h"
+#include "DetectionRules.h"
 #include "IdsConfig.h"
-#include "PortScanRule.h"
 #include "SecurityAnalyzer.h"
-#include "SshBruteForceRule.h"
 
 #include <fstream>
 #include <iostream>
