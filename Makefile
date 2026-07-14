@@ -1,7 +1,7 @@
 CXX := g++
 CXXFLAGS := -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
 
-CORE_SRCS := src/Alert.cpp src/AlertManager.cpp src/DetectionEngine.cpp \
+CORE_SRCS := src/Alert.cpp src/AlertManager.cpp src/Cli.cpp src/DetectionEngine.cpp \
 	src/FileLogger.cpp src/IdsConfig.cpp src/NetworkEvent.cpp \
 	src/PortScanRule.cpp src/SecurityAnalyzer.cpp src/SshBruteForceRule.cpp
 

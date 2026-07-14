@@ -13,6 +13,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(ids_core
     src/Alert.cpp
     src/AlertManager.cpp
+    src/Cli.cpp
     src/DetectionEngine.cpp
     src/FileLogger.cpp
     src/IdsConfig.cpp

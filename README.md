@@ -169,54 +169,31 @@ NetSentinel is a modular terminal-based IDS prototype that captures or simulates
 
 ## Run
 
-Start live packet analysis with the configured interface and packet count:
+For the presentation, these are the only runtime commands you need to show.
+
+Run the safe demo:
+
+```bash
+./netsentinel --simulate --config config/demo.conf
+```
+
+Start live packet analysis:
 
 ```bash
 sudo ./netsentinel
 ```
 
-Analyze a specific Wi-Fi or network interface:
+Choose a specific Wi-Fi or network interface if needed:
 
 ```bash
 sudo ./netsentinel --interface en0
 sudo ./netsentinel --interface wlan0
 ```
 
-Analyze a specific number of packets:
-
-```bash
-sudo ./netsentinel --interface en0 --count 200
-```
-
-Run safe simulation mode:
-
-```bash
-./netsentinel --simulate
-```
-
-Use a custom config file:
-
-```bash
-./netsentinel --config config/ids.conf --simulate
-```
-
 Show help:
 
 ```bash
 ./netsentinel --help
-```
-
-## CLI Alert Filters
-
-Stored alerts are read from the configured alert log.
-
-```bash
-./netsentinel --show-alerts
-./netsentinel --show-alerts --type PORT_SCAN
-./netsentinel --show-alerts --type SSH_BRUTE_FORCE
-./netsentinel --show-alerts --severity HIGH
-./netsentinel --show-alerts --source 192.168.1.50
-./netsentinel --tail-alerts 20
 ```
 
 ## Configuration
