@@ -224,30 +224,30 @@ Stored alerts are read from the configured alert log.
 Default configuration lives in `config/ids.conf`.
 
 ```ini
-port_scan_window_seconds=10
-port_scan_port_threshold=10
-port_scan_severity=MEDIUM
-
-ssh_port=22
-ssh_brute_force_window_seconds=30
-ssh_brute_force_attempt_threshold=15
-ssh_brute_force_severity=HIGH
-
-log_level=INFO
-ansi_color_enabled=true
-
-simulation_enabled=true
-simulation_event_rate_per_second=5
-simulation_event_count=80
-
+# Live capture
 live_capture_interface=auto
 live_capture_packet_count=100
 
-event_log_path=logs/events.log
-alert_log_path=logs/alerts.log
+# Detection thresholds
+port_scan_port_threshold=10
+ssh_brute_force_attempt_threshold=15
+
+# Terminal output
+ansi_color_enabled=true
 ```
 
-All thresholds should be adjusted to your environment before using NetSentinel for real monitoring.
+Values not listed in the file use safe defaults from the code. This keeps the project easier to explain while still allowing advanced tuning later.
+
+For the presentation demo, use `config/demo.conf`:
+
+```ini
+port_scan_port_threshold=5
+ssh_brute_force_attempt_threshold=6
+simulation_event_count=40
+ansi_color_enabled=true
+```
+
+The demo thresholds are lower so the simulated run creates alerts quickly.
 
 Supported severities:
 

@@ -190,21 +190,17 @@ void ConfigLoader::writeDefaultIfMissing(const std::string& path)
         throw std::runtime_error("Could not create default configuration file: " + path);
     }
 
-    file << "# IDS configuration\n"
-         << "port_scan_window_seconds=10\n"
-         << "port_scan_port_threshold=10\n"
-         << "port_scan_severity=MEDIUM\n"
-         << "ssh_port=22\n"
-         << "ssh_brute_force_window_seconds=30\n"
-         << "ssh_brute_force_attempt_threshold=15\n"
-         << "ssh_brute_force_severity=HIGH\n"
-         << "log_level=INFO\n"
-         << "ansi_color_enabled=true\n"
-         << "simulation_enabled=true\n"
-         << "simulation_event_rate_per_second=5\n"
-         << "simulation_event_count=80\n"
+    file << "# NetSentinel default configuration\n"
+         << "# Keep this file small: values not listed here use safe defaults from the code.\n"
+         << "\n"
+         << "# Live capture\n"
          << "live_capture_interface=auto\n"
          << "live_capture_packet_count=100\n"
-         << "event_log_path=logs/events.log\n"
-         << "alert_log_path=logs/alerts.log\n";
+         << "\n"
+         << "# Detection thresholds\n"
+         << "port_scan_port_threshold=10\n"
+         << "ssh_brute_force_attempt_threshold=15\n"
+         << "\n"
+         << "# Terminal output\n"
+         << "ansi_color_enabled=true\n";
 }
