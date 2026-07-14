@@ -140,6 +140,33 @@ cmake -S . -B build
 cmake --build build
 ```
 
+## Presentation Demo
+
+For a short teacher presentation, use the deterministic demo mode. It does not require live suspicious traffic and is safe to run.
+
+```bash
+make
+make test
+./netsentinel --simulate --config config/demo.conf
+```
+
+What to explain during the demo:
+
+- NetSentinel starts with a terminal banner.
+- `EventSimulator` creates normal traffic and suspicious patterns.
+- `DetectionEngine` sends each event through detection rules.
+- `PortScanRule` detects one source contacting many ports.
+- `SshBruteForceRule` detects repeated SSH connections.
+- `AlertManager` prints colored alerts.
+- `SecurityAnalyzer` ranks suspicious source IPs and explains why.
+- `FileLogger` writes events and alerts into local log files.
+
+Good one-sentence summary:
+
+```text
+NetSentinel is a modular terminal-based IDS prototype that captures or simulates network events, applies detection rules, prints colored alerts, logs the results, and explains suspicious source IP behavior.
+```
+
 ## Run
 
 Start live packet analysis with the configured interface and packet count:
